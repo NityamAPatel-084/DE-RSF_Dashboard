@@ -1,0 +1,6 @@
+Model,Train R²,Val R²,Test R²,Test RMSE
+Linear Regression,1.0000,1.0000,1.0000,$0.00
+Random Forest,0.9824,0.9438,0.6787,$8476.34
+XGBoost,1.0000,0.8126,0.3924,$11657.26
+Gradient Boosting,1.0000,0.9475,0.6979,$8219.28
+Prophet,N/A,-0.0660,-0.0128,$15050.22

@@ -1,0 +1,78 @@
+
+╔══════════════════════════════════════════════════════════════╗
+║     TRAIN-VALIDATION-TEST SPLIT REPORT                       ║
+║     Retail Sales Forecasting Dataset                         ║
+╚══════════════════════════════════════════════════════════════╝
+
+📅 Generated: 2026-03-28 18:48:10
+
+📊 DATASET CATEGORY: LARGE
+
+🔄 SPLIT CONFIGURATION:
+   • Training Set:   80.0%
+   • Validation Set: 10.0%
+   • Test Set:       10.0%
+
+📈 DETAILED SPLIT INFORMATION:
+
+ACCOUNTS:
+  ├─ Train: 280 rows (79.8%)
+  ├─ Val:   35 rows (10.0%)
+  └─ Test:  36 rows (10.3%)
+     Total: 351 rows
+
+ORDERS:
+  ├─ Train: 3,240 rows (80.0%)
+  ├─ Val:   405 rows (10.0%)
+  └─ Test:  405 rows (10.0%)
+     Total: 4,050 rows
+
+REGION:
+  ├─ Train: 3 rows (75.0%)
+  ├─ Val:   0 rows (0.0%)
+  └─ Test:  1 rows (25.0%)
+     Total: 4 rows
+
+SALES_REPS:
+  ├─ Train: 40 rows (80.0%)
+  ├─ Val:   5 rows (10.0%)
+  └─ Test:  5 rows (10.0%)
+     Total: 50 rows
+
+WEB_EVENTS:
+  ├─ Train: 6,618 rows (80.0%)
+  ├─ Val:   827 rows (10.0%)
+  └─ Test:  828 rows (10.0%)
+     Total: 8,273 rows
+
+
+📁 OUTPUT STRUCTURE:
+   Split Dataset/
+   ├── train/
+   │   ├── orders_train.csv
+   │   ├── accounts_train.csv
+   │   ├── sales_reps_train.csv
+   │   ├── region_train.csv
+   │   └── web_events_train.csv
+   ├── val/
+   │   ├── orders_val.csv
+   │   ├── accounts_val.csv
+   │   ├── sales_reps_val.csv
+   │   ├── region_val.csv
+   │   └── web_events_val.csv
+   └── test/
+       ├── orders_test.csv
+       ├── accounts_test.csv
+       ├── sales_reps_test.csv
+       ├── region_test.csv
+       └── web_events_test.csv
+
+✅ Split generation completed successfully!
+
+💡 USAGE NOTES:
+   • Train set: Use to train your models (Linear Regression, Random Forest, XGBoost, etc.)
+   • Val set: Use to validate and tune hyperparameters
+   • Test set: Use for final model evaluation (never use for training!)
+   • For time-series models (Prophet, LSTM): Use chronological splits
+   • For other models: Random shuffling is used for robustness
+
