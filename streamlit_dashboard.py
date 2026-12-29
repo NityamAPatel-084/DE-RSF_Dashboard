@@ -64,8 +64,8 @@ st.sidebar.info("""
 # Model Selection
 st.sidebar.markdown("### 🎯 Select Model to Analyze")
 selected_model = st.sidebar.selectbox(
-    "Choose a model:",
-    ["All Models Comparison", "Gradient Boosting (Winner)", "Random Forest", 
+    "Choose a view:",
+    ["Exploratory Data Analysis", "All Models Comparison", "Gradient Boosting (Winner)", "Random Forest",
      "XGBoost", "Linear Regression", "Prophet"]
 )
 
@@ -94,27 +94,27 @@ def load_models_and_data():
     try:
         # Initialize the model object
         model = SalesPredictionModel(use_split_dataset=True)
-        
+
         # Load data
         model.load_data()
-        
+
         # Feature engineering
         model.feature_engineering()
-        
+
         # Prepare features
-        X_train, X_val, X_test, y_train, y_val, y_test = model.prepare_features()
-        
+        model.prepare_features()
+
         # Scale data
-        model.split_data(X_train, X_val, X_test, y_train, y_val, y_test)
-        
+        model.split_data()
+
         # Train all models
         model.train_linear_regression()
         model.train_random_forest()
         model.train_xgboost()
         model.train_gradient_boosting()
         model.train_prophet()
-        
-        return model, X_train, X_val, X_test, y_train, y_val, y_test
+
+        return model, model.X_train, model.X_val, model.X_test, model.y_train, model.y_val, model.y_test
     except Exception as e:
         st.error(f"Error loading models: {str(e)}")
         return None, None, None, None, None, None, None
@@ -144,26 +144,110 @@ if model is None:
 st.success("✅ Models loaded successfully!")
 
 # ============================================================================
-# SECTION 2: Model Comparison Overview
+# SECTION 2: Exploratory Data Analysis
 # ============================================================================
-if selected_model == "All Models Comparison":
+if selected_model == "Exploratory Data Analysis":
+    st.markdown("## 🔍 Exploratory Data Analysis (EDA)")
+    st.markdown("Dive deep into the data patterns before jumping into model comparisons.")
+
+    # Combine features and target for EDA
+    train_data = pd.concat([X_train, pd.Series(y_train, name='total_amt_usd', index=X_train.index)], axis=1)
+
+    # 1. Correlation Heatmap
+    st.markdown("### Fig 1: Correlation Heatmap")
+
+    # Select important numerical columns for correlation
+    corr_cols = ['total_amt_usd', 'standard_qty', 'gloss_qty', 'poster_qty', 'total', 'web_event_count', 'is_weekend', 'lat', 'long']
+    available_cols = [c for c in corr_cols if c in train_data.columns]
+
+    if len(available_cols) > 1:
+        corr_matrix = train_data[available_cols].corr()
+
+        fig_corr = go.Figure(data=go.Heatmap(
+            z=corr_matrix.values,
+            x=corr_matrix.columns,
+            y=corr_matrix.index,
+            colorscale='RdBu_r',
+            zmin=-1, zmax=1,
+            text=np.round(corr_matrix.values, 2),
+            texttemplate="%{text}",
+            textfont={"size":10}
+        ))
+        fig_corr.update_layout(
+            title="Feature Correlations with Target",
+            height=600,
+            template='plotly_white'
+        )
+        st.plotly_chart(fig_corr, use_container_width=True)
+
+    # Create two columns for the next charts
+    col1, col2 = st.columns(2)
+
+    with col1:
+        # 2. Monthly Sales Trend
+        st.markdown("### Fig 2: Monthly Sales Trend")
+        if 'year' in train_data.columns and 'month' in train_data.columns:
+            monthly_sales = train_data.groupby(['year', 'month'])['total_amt_usd'].sum().reset_index()
+            # Create a date column for plotting
+            monthly_sales['date'] = pd.to_datetime(monthly_sales[['year', 'month']].assign(DAY=1))
+            monthly_sales = monthly_sales.sort_values('date')
+
+            fig_monthly = px.line(
+                monthly_sales,
+                x='date',
+                y='total_amt_usd',
+                title="Total Sales Revenue Over Time",
+                labels={'date': 'Date', 'total_amt_usd': 'Total Sales ($)'},
+                markers=True
+            )
+            fig_monthly.update_traces(line_color='#2ca02c')
+            fig_monthly.update_layout(template='plotly_white')
+            st.plotly_chart(fig_monthly, use_container_width=True)
+        else:
+            st.info("Time features not available for plotting trend.")
+
+    with col2:
+        # 3. Sales by Region
+        st.markdown("### Fig 3: Sales by Region")
+        if 'name_region_encoded' in train_data.columns:
+            region_sales = train_data.groupby('name_region_encoded')['total_amt_usd'].sum().reset_index()
+            # Since we don't have the original labels readily available in this scope, we format as "Region X"
+            region_sales['Region'] = 'Region ' + region_sales['name_region_encoded'].astype(str)
+
+            fig_region = px.bar(
+                region_sales,
+                x='Region',
+                y='total_amt_usd',
+                title="Total Sales by Region",
+                labels={'total_amt_usd': 'Total Sales ($)', 'Region': 'Region Code'}
+            )
+            fig_region.update_traces(marker_color='#ff7f0e')
+            fig_region.update_layout(template='plotly_white')
+            st.plotly_chart(fig_region, use_container_width=True)
+        else:
+            st.info("Region encoding not available for plotting.")
+
+# ============================================================================
+# SECTION 3: Model Comparison Overview
+# ============================================================================
+elif selected_model == "All Models Comparison":
     st.markdown("## 🏆 All Models Comparison")
-    
+
     # Create comparison metrics
     col1, col2, col3 = st.columns(3)
-    
+
     with col1:
         st.metric("🥇 Best Model", "Gradient Boosting", "Test R² = 0.6979")
     with col2:
         st.metric("🥈 Runner-up", "Random Forest", "Test R² = 0.6787")
     with col3:
         st.metric("📊 Total Models Trained", "5", "✅ Fully Evaluated")
-    
+
     st.markdown("---")
-    
+
     # 1. Model Performance Comparison Chart
     st.markdown("### Fig 1: Model Performance Across Train-Val-Test Sets")
-    
+
     model_names = ["Linear\nRegression", "Random\nForest", "XGBoost", 
                    "Gradient\nBoosting", "Prophet"]
     train_r2 = [1.0000, 0.9824, 1.0000, 0.9999, np.nan]

@@ -1,0 +1,610 @@
+﻿<!DOCTYPE html>
+
+<html class="scroll-smooth dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Retail-SF | Premium Retail Demand Forecasting</title>
+<meta content="Predict tomorrow's sales today with Retail-SF. Enterprise-grade AI/ML demand forecasting for modern retail." name="description"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Hanken+Grotesk:wght@600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#dbe1ff",
+                    "inverse-surface": "#e1e2ed",
+                    "primary-container": "#2563eb",
+                    "surface": "#11131b",
+                    "on-primary-container": "#eeefff",
+                    "surface-container-high": "#282a32",
+                    "on-tertiary": "#581e00",
+                    "surface-container-lowest": "#0c0e16",
+                    "surface-bright": "#373942",
+                    "surface-container-low": "#191b23",
+                    "secondary-fixed": "#d3e4fe",
+                    "on-secondary-fixed": "#0b1c30",
+                    "surface-container-highest": "#32343d",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "on-background": "#e1e2ed",
+                    "surface-container": "#1d1f27",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "surface-dim": "#11131b",
+                    "on-secondary": "#213145",
+                    "on-surface": "#e1e2ed",
+                    "outline-variant": "#434655",
+                    "secondary": "#b7c8e1",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-error": "#690005",
+                    "on-primary-fixed": "#00174b",
+                    "secondary-container": "#3a4a5f",
+                    "primary": "#b4c5ff",
+                    "on-surface-variant": "#c3c6d7",
+                    "surface-variant": "#32343d",
+                    "on-tertiary-fixed": "#360f00",
+                    "error": "#ffb4ab",
+                    "on-primary": "#002a78",
+                    "error-container": "#93000a",
+                    "on-secondary-container": "#a9bad3",
+                    "surface-tint": "#b4c5ff",
+                    "on-tertiary-container": "#ffede6",
+                    "on-error-container": "#ffdad6",
+                    "background": "#11131b",
+                    "inverse-primary": "#0053db",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "outline": "#8d90a0",
+                    "inverse-on-surface": "#2e3039",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "tertiary": "#ffb596",
+                    "tertiary-container": "#bc4800",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "tertiary-fixed": "#ffdbcd"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "gutter": "24px",
+                    "md": "24px",
+                    "xl": "64px",
+                    "sm": "16px",
+                    "base": "4px",
+                    "lg": "40px",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "label-sm": ["JetBrains Mono"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "label-md": ["JetBrains Mono"],
+                    "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(29, 31, 39, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(67, 70, 85, 0.5);
+        }
+        .light-card {
+            background: #ffffff;
+            color: #11131b;
+            border: 1px solid #e1e2ed;
+        }
+        .mesh-gradient {
+            background-color: #11131b;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(225, 40%, 15%, 1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(250, 30%, 15%, 1) 0, transparent 50%);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary/20">
+<!-- Navigation -->
+<header class="fixed w-full top-0 z-50 bg-surface-container-lowest/90 backdrop-blur-xl border-b border-outline-variant shadow-sm h-20">
+<nav class="flex justify-between items-center max-w-container-max mx-auto px-lg h-full">
+<div class="flex items-center gap-xl">
+<a class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight" href="#">Retail-SF</a>
+<div class="hidden md:flex gap-gutter items-center">
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md" href="#features">Features</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md" href="#solutions">Solutions</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md" href="#pricing">Pricing</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md" href="#resources">Resources</a>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<a href="login.html" class="px-6 py-2 text-on-surface-variant font-label-md hover:text-on-surface transition-colors">Login</a>
+<a href="join.html" class="px-6 py-3 bg-primary-container text-on-primary-container rounded-xl font-label-md shadow-lg shadow-primary-container/20 hover:scale-105 active:scale-95 transition-all">Get Started</a>
+</div>
+</nav>
+</header>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative overflow-hidden mesh-gradient py-xl lg:py-32">
+<div class="max-w-container-max mx-auto px-lg grid lg:grid-cols-2 gap-12 items-center">
+<div class="reveal">
+<span class="inline-block px-4 py-1.5 rounded-full bg-primary-container/20 text-primary font-label-sm mb-6 uppercase tracking-wider">AI-Powered Retail Intelligence</span>
+<h1 class="font-display-lg text-display-lg mb-6 tracking-tight leading-tight text-on-surface">Predict Tomorrow's <br/><span class="text-primary">Retail Outcomes</span></h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-xl">
+                    Empower your operations with Retail-SF enterprise-grade demand forecasting. Reduce stock-outs, optimize inventory, and boost revenue with machine learning models designed for precision.
+                </p>
+<div class="flex flex-wrap gap-4">
+<a href="join.html" class="px-8 py-4 bg-primary-container text-on-primary-container rounded-xl font-label-md shadow-xl shadow-primary-container/20 hover:shadow-2xl hover:-translate-y-0.5 transition-all">Start Forecasting</a>
+<button class="px-8 py-4 bg-surface-container-highest/50 backdrop-blur-sm border border-outline-variant text-on-surface rounded-xl font-label-md flex items-center gap-2 hover:bg-surface-container-highest transition-all shadow-sm">
+<span class="material-symbols-outlined text-primary">play_circle</span> Watch Demo
+                    </button>
+</div>
+</div>
+<div class="relative reveal delay-200">
+<div class="absolute -inset-4 bg-primary/10 rounded-[32px] blur-3xl -z-10"></div>
+<img alt="Predictive Sales Dashboard" class="rounded-[32px] shadow-2xl border border-outline-variant/30 w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhU26WFVi9yIVk-n_aXLZjSF3TgadmsOLMZ-fLgo2fcwrDRdaAozGUCkrOEB-IU65_SSCKfxXAuaTPXTMBOZ4hHWiMiMvkrYNSkO-L4NhumepvY7zb_cgoLUeG-2I_wzc-iq7Z5uNQ_oYGy_VC7savXtuh3V4gVY0KdQmQGo0mJRBWFeX0ESNWSivm0g3Ec6ZeVFeQeXKVld8r9pUlDzh5yh9QQGXrlChFhicud6pdyc-3eBDKe9REHTuQIdBFLGrJontgCXYkLhT7"/>
+</div>
+</div>
+</section>
+<!-- Social Proof (Light Zone Mix) -->
+<section class="py-16 bg-white">
+<div class="max-w-container-max mx-auto px-lg text-center">
+<p class="text-label-md text-surface-container-highest mb-10 opacity-70 font-semibold">TRUSTED BY MODERN RETAIL BUSINESSES</p>
+<div class="flex flex-wrap justify-center items-center gap-12 opacity-60">
+<div class="flex items-center gap-2 font-bold text-headline-md text-surface">
+<span class="material-symbols-outlined">shopping_cart</span> RetailCorp
+                </div>
+<div class="flex items-center gap-2 font-bold text-headline-md text-surface">
+<span class="material-symbols-outlined">local_pharmacy</span> PharmaPlus
+                </div>
+<div class="flex items-center gap-2 font-bold text-headline-md text-surface">
+<span class="material-symbols-outlined">inventory</span> GlobalLogistics
+                </div>
+<div class="flex items-center gap-2 font-bold text-headline-md text-surface">
+<span class="material-symbols-outlined">styler</span> FashionHub
+                </div>
+<div class="flex items-center gap-2 font-bold text-headline-md text-surface">
+<span class="material-symbols-outlined">fastfood</span> FreshMarket
+                </div>
+</div>
+</div>
+</section>
+<!-- Problems Section -->
+<section class="py-32 bg-surface">
+<div class="max-w-container-max mx-auto px-lg">
+<div class="text-center mb-20 reveal">
+<h2 class="font-headline-lg text-headline-lg mb-4 text-on-surface">Retail Decisions Shouldn't Be Guesswork</h2>
+<p class="text-body-lg text-on-surface-variant max-w-2xl mx-auto">Stop relying on intuition. Address the most critical pain points in your supply chain with data-driven clarity from Retail-SF.</p>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<div class="p-8 rounded-[24px] bg-surface-container-low border border-outline-variant/20 hover:border-primary/50 transition-all reveal delay-100 group">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">warehouse</span>
+</div>
+<h3 class="text-headline-md font-bold mb-3 text-on-surface">Overstocking</h3>
+<p class="text-body-md text-on-surface-variant">Don't tie up your capital in stagnant inventory that eats your margins and storage space.</p>
+</div>
+<div class="p-8 rounded-[24px] bg-surface-container-low border border-outline-variant/20 hover:border-primary/50 transition-all reveal delay-200 group">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">remove_shopping_cart</span>
+</div>
+<h3 class="text-headline-md font-bold mb-3 text-on-surface">Stock-outs</h3>
+<p class="text-body-md text-on-surface-variant">Never lose a sale because of unavailable items. Ensure your shelves are always perfectly stocked.</p>
+</div>
+<div class="p-8 rounded-[24px] bg-surface-container-low border border-outline-variant/20 hover:border-primary/50 transition-all reveal delay-300 group">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">query_stats</span>
+</div>
+<h3 class="text-headline-md font-bold mb-3 text-on-surface">Demand Uncertainty</h3>
+<p class="text-body-md text-on-surface-variant">Analyze market trends and external signals to eliminate blind spots in your planning.</p>
+</div>
+<div class="p-8 rounded-[24px] bg-surface-container-low border border-outline-variant/20 hover:border-primary/50 transition-all reveal delay-400 group">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">trending_down</span>
+</div>
+<h3 class="text-headline-md font-bold mb-3 text-on-surface">Revenue Loss</h3>
+<p class="text-body-md text-on-surface-variant">Stop leaving money on the table through poor pricing and inefficient supply distribution.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Workflow Illustration (High Contrast Light Zone) -->
+<section class="py-32 bg-on-background overflow-hidden">
+<div class="max-w-container-max mx-auto px-lg">
+<div class="grid lg:grid-cols-2 gap-20 items-center">
+<div class="reveal">
+<h2 class="font-headline-lg text-headline-lg mb-8 leading-tight text-surface">AI-Powered Forecasting Engine</h2>
+<div class="space-y-8">
+<div class="flex gap-6">
+<div class="shrink-0 w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">1</div>
+<div>
+<h4 class="text-body-lg font-bold mb-1 text-surface">Data Ingestion</h4>
+<p class="text-body-md text-surface/70">Seamlessly sync your historical sales, marketing spend, and inventory levels into Retail-SF.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="shrink-0 w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">2</div>
+<div>
+<h4 class="text-body-lg font-bold mb-1 text-surface">Machine Learning Training</h4>
+<p class="text-body-md text-surface/70">Proprietary models process your data through thousands of simulations for peak accuracy.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="shrink-0 w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">3</div>
+<div>
+<h4 class="text-body-lg font-bold mb-1 text-surface">Actionable Insights</h4>
+<p class="text-body-md text-surface/70">Receive precise recommendations for ordering, stocking, and pricing immediately.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="relative reveal delay-300">
+<img alt="Data Analytics Visualization" class="rounded-[32px] shadow-2xl border border-surface/10 w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDE7INJojk9pIzrI8natDGmcLbvFgC_5GE8i_4Igd7NuFJw4NEmYI3ZkxfIxy2R9yMV7STwksnLro9fsUHpl3umnPF1k9zeyxHh0QRxy0fSdyVLnIHtH0ipF3HPb4NMTPLGjfyl5VIhgkpMUEKyPLJPiD6lTgbadWzqBtnd02O2xmc0_g4dv1p_K5l95G-vjgv_k-5tL6rMiiTH_IPgkqPU1itcEWqYzQEwEcVzhBsxWWARCeNRfAvtFVUdlgemQBWZ7LOFzz78TTvA"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Features Grid -->
+<section class="py-32 bg-surface" id="features">
+<div class="max-w-container-max mx-auto px-lg">
+<div class="text-center mb-20 reveal">
+<h2 class="font-headline-lg text-headline-lg mb-4 text-on-surface">Complete Suite of AI Features</h2>
+<p class="text-body-lg text-on-surface-variant max-w-2xl mx-auto">Everything you need to modernize your retail forecasting in one integrated platform.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter">
+<div class="p-6 rounded-2xl bg-surface-container-low border border-outline-variant/10 hover:border-primary/30 hover:bg-surface-container transition-all reveal">
+<span class="material-symbols-outlined text-primary mb-4" style="font-variation-settings: 'FILL' 1;">insights</span>
+<h4 class="text-body-lg font-bold mb-2 text-on-surface">AI Sales Forecasting</h4>
+<p class="text-label-md text-on-surface-variant">Accurate sales projections based on historical data and market trends.</p>
+</div>
+<div class="p-6 rounded-2xl bg-surface-container-low border border-outline-variant/10 hover:border-primary/30 hover:bg-surface-container transition-all reveal delay-75">
+<span class="material-symbols-outlined text-primary mb-4" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<h4 class="text-body-lg font-bold mb-2 text-on-surface">Inventory Optimization</h4>
+<p class="text-label-md text-on-surface-variant">Maintain the perfect stock levels for every SKU across all locations.</p>
+</div>
+<div class="p-6 rounded-2xl bg-surface-container-low border border-outline-variant/10 hover:border-primary/30 hover:bg-surface-container transition-all reveal delay-100">
+<span class="material-symbols-outlined text-primary mb-4" style="font-variation-settings: 'FILL' 1;">online_prediction</span>
+<h4 class="text-body-lg font-bold mb-2 text-on-surface">Demand Prediction</h4>
+<p class="text-label-md text-on-surface-variant">Anticipate customer needs before they arise using predictive modeling.</p>
+</div>
+<div class="p-6 rounded-2xl bg-surface-container-low border border-outline-variant/10 hover:border-primary/30 hover:bg-surface-container transition-all reveal delay-150">
+<span class="material-symbols-outlined text-primary mb-4" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+<h4 class="text-body-lg font-bold mb-2 text-on-surface">Trend Analysis</h4>
+<p class="text-label-md text-on-surface-variant">Identify emerging seasonal patterns and micro-trends in real-time.</p>
+</div>
+<div class="col-span-1 sm:col-span-2 lg:col-span-2 p-1 rounded-2xl bg-primary-container/10 reveal">
+<div class="bg-surface-container rounded-xl p-6 flex flex-col md:flex-row gap-6 items-center">
+<div class="md:w-1/2">
+<h4 class="text-body-lg font-bold mb-2 text-on-surface">Advanced Analytics Node</h4>
+<p class="text-label-md text-on-surface-variant">Visual insights tailored to stakeholders at every level of the business with deep-dive capabilities.</p>
+</div>
+<div class="md:w-1/2">
+<img alt="Supply Chain Network" class="rounded-lg shadow-sm w-full h-32 object-cover opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB663CsywdSxzRmwje2LSiVrsNN_uUsqH_d0RyLk0kAWE-8PTETq4Hrwd7tdFe7oGsRCNCyS786vnm551XTqpHx__KNMFeyBUTbDvoYUNfQepApYGzqFCALnjJkuKaEJ_elRWfMFgLqBLQjiSkaoVGcqnCyrYJjbA18Ux9g_tlvYNJW3QLoxQSglhHAn_UKl5pD3DIPKSfelRp0NJwzABbvEkdkJXfLHGXa6igSR6jooNrN1ZD_OifVZpAk3xo4MNy8TQsweRbHsF6B"/>
+</div>
+</div>
+</div>
+<div class="p-6 rounded-2xl bg-surface-container-low border border-outline-variant/10 hover:border-primary/30 hover:bg-surface-container transition-all reveal delay-75">
+<span class="material-symbols-outlined text-primary mb-4" style="font-variation-settings: 'FILL' 1;">upload_file</span>
+<h4 class="text-body-lg font-bold mb-2 text-on-surface">CSV Upload</h4>
+<p class="text-label-md text-on-surface-variant">Import massive datasets with our intelligent auto-mapping engine.</p>
+</div>
+<div class="p-6 rounded-2xl bg-surface-container-low border border-outline-variant/10 hover:border-primary/30 hover:bg-surface-container transition-all reveal delay-100">
+<span class="material-symbols-outlined text-primary mb-4" style="font-variation-settings: 'FILL' 1;">compare</span>
+<h4 class="text-body-lg font-bold mb-2 text-on-surface">Model Comparison</h4>
+<p class="text-label-md text-on-surface-variant">A/B test different ML algorithms to find the highest accuracy for you.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Metrics Banner -->
+<section class="py-24 bg-primary text-on-primary">
+<div class="max-w-container-max mx-auto px-lg grid md:grid-cols-3 gap-12 text-center">
+<div class="reveal">
+<p class="font-display-lg text-[64px] mb-2">35%</p>
+<p class="text-headline-md font-medium opacity-90">Reduce Inventory Costs</p>
+</div>
+<div class="reveal delay-100">
+<p class="font-display-lg text-[64px] mb-2">22%</p>
+<p class="text-headline-md font-medium opacity-90">Increase Sales</p>
+</div>
+<div class="reveal delay-200">
+<p class="font-display-lg text-[64px] mb-2">99%</p>
+<p class="text-headline-md font-medium opacity-90">Forecast Accuracy</p>
+</div>
+</div>
+</section>
+<!-- Showcase Mockup -->
+<section class="py-32 overflow-hidden bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-lg">
+<div class="flex flex-col lg:flex-row gap-16 items-center">
+<div class="lg:w-1/3 reveal">
+<h2 class="font-headline-lg text-headline-lg mb-6 text-on-surface">Visual Intelligence at Your Fingertips</h2>
+<p class="text-body-lg text-on-surface-variant mb-8">Retail-SF transforms raw numbers into strategic clarity. Identify high-risk stock zones and peak revenue windows instantly with our advanced visualization tools.</p>
+<ul class="space-y-4">
+<li class="flex items-center gap-3 font-label-md text-on-surface">
+<span class="material-symbols-outlined text-primary">done_all</span> SKU-level Heatmaps
+                        </li>
+<li class="flex items-center gap-3 font-label-md text-on-surface">
+<span class="material-symbols-outlined text-primary">done_all</span> Confidence Interval Overlays
+                        </li>
+<li class="flex items-center gap-3 font-label-md text-on-surface">
+<span class="material-symbols-outlined text-primary">done_all</span> Multi-scenario Planning
+                        </li>
+</ul>
+</div>
+<div class="lg:w-2/3 reveal delay-300">
+<img alt="Predictive Analytics Dashboard" class="rounded-[32px] shadow-2xl border border-outline-variant/30 w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhU26WFVi9yIVk-n_aXLZjSF3TgadmsOLMZ-fLgo2fcwrDRdaAozGUCkrOEB-IU65_SSCKfxXAuaTPXTMBOZ4hHWiMiMvkrYNSkO-L4NhumepvY7zb_cgoLUeG-2I_wzc-iq7Z5uNQ_oYGy_VC7savXtuh3V4gVY0KdQmQGo0mJRBWFeX0ESNWSivm0g3Ec6ZeVFeQeXKVld8r9pUlDzh5yh9QQGXrlChFhicud6pdyc-3eBDKe9REHTuQIdBFLGrJontgCXYkLhT7"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Success Stories (Light Zone Highlight) -->
+<section class="py-32 bg-white">
+<div class="max-w-container-max mx-auto px-lg">
+<div class="text-center mb-20 reveal">
+<h2 class="font-headline-lg text-headline-lg text-surface">Success Stories</h2>
+</div>
+<div class="grid md:grid-cols-3 gap-gutter">
+<div class="p-8 rounded-[24px] bg-on-background/5 border border-surface/10 reveal group hover:bg-on-background/10 transition-all">
+<div class="flex text-primary mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-body-md italic text-surface/80 mb-8">"Retail-SF completely transformed how we manage our 50+ stores. Our stock-outs dropped by 40% in the first quarter."</p>
+<div class="flex items-center gap-4">
+<img alt="Sarah Jenkins" class="w-12 h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC44eq2vxqtQcrzzqQpoXagnjmReqkGKGIaJxkB-b6Ljh3fCvClOKuh4tcDOZKLtpTeic5TmM6Dz_bKfopDIKn8Fb_LKSJDfOtQ11YOWGgb7c3OsCBwkD4I07S7VXBMr4SlGIW0F0Fn-y6G7gwPj12XrlcjD7JwMEBQ0BNOHLaNOfQY6aBv1p-Eo4XG9tJqNb1IU1ltfqBOb5HN9ejWE9gguoFB3xH3f4KJrFh4PWtX947dfD43Wv2QzCfjuEfDDq2F0lk6kux0l1A4"/>
+<div>
+<p class="font-bold text-label-md text-surface">Sarah Jenkins</p>
+<p class="text-xs text-surface/60">COO, RetailCorp</p>
+</div>
+</div>
+</div>
+<div class="p-8 rounded-[24px] bg-on-background/5 border border-surface/10 reveal delay-100 group hover:bg-on-background/10 transition-all">
+<div class="flex text-primary mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-body-md italic text-surface/80 mb-8">"The accuracy of the holiday impact forecasting with Retail-SF is unparalleled. We haven't over-ordered since we switched."</p>
+<div class="flex items-center gap-4">
+<img alt="Michael Chen" class="w-12 h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRFJqt3vUO7V_DVkm-Oqsb_dtP8-rMzcosG_RHEMQ10E9aQrVJVzzgTznUWXcna9ZVjvdfAPGdgIr5qRAR7OT_5V8IXEisfOZ_5y65W--PdDs7Nw70vORrEG8qHTIlJkT77RJWU6mNc9_muhzDqPEGBnEt-3p-lRkCuPm5bsic6DhDiEi7NvRxuxaqtoqkpGdbeDZ2gilxs0oOf040bdMfrRizudYHNqHL-EjkxiYaT9Uoj0l-XHwEL3cP61pvRnz6QN-wyTetwqPM"/>
+<div>
+<p class="font-bold text-label-md text-surface">Michael Chen</p>
+<p class="text-xs text-surface/60">Supply Chain Dir, GlobalGoods</p>
+</div>
+</div>
+</div>
+<div class="p-8 rounded-[24px] bg-on-background/5 border border-surface/10 reveal delay-200 group hover:bg-on-background/10 transition-all">
+<div class="flex text-primary mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-body-md italic text-surface/80 mb-8">"The API integration was effortless. Retail-SF is now the brain of our entire inventory management ecosystem."</p>
+<div class="flex items-center gap-4">
+<img alt="Elena Rodriguez" class="w-12 h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHmi9urGsKg0ombACKLY5Qq00jLUu2JlYb2K6zLN5tP72_Wx0RaHaW6IEpD2YBdvOWx43G20y4oZh1-R-hBF_32AdO-DGxtDUXFp2JojnxYDtyifvBfIiX9t8-YFPwjooeruMeO-KxC1iUlq9eQvNNct5Htl7WZ3A2LBLniTSaSNJCDBxtmGCm7pN2BAaWLQX2mHb0Jf96jtHYVzwJxwVsT7fpqTl_ZGtntKPGpVii2t0K9xY-N_ILp1ovVJn-NDdg1-1btKBD2KwJ"/>
+<div>
+<p class="font-bold text-label-md text-surface">Elena Rodriguez</p>
+<p class="text-xs text-surface/60">VP of Logistics, FreshMarket</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing Section -->
+<section class="py-32 bg-surface-container-lowest" id="pricing">
+<div class="max-w-container-max mx-auto px-lg">
+<div class="text-center mb-20 reveal">
+<h2 class="font-headline-lg text-headline-lg mb-4 text-on-surface">Scalable Pricing for Growing Retailers</h2>
+<p class="text-body-lg text-on-surface-variant">Choose the Retail-SF plan that fits your operation size.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<!-- Starter -->
+<div class="p-10 rounded-[32px] bg-surface-container-low border border-outline-variant/30 reveal">
+<h4 class="text-headline-md font-bold mb-2 text-on-surface">Starter</h4>
+<p class="text-on-surface-variant text-label-md mb-8">For single-store retailers.</p>
+<div class="mb-8">
+<span class="text-display-lg font-bold text-on-surface">$249</span>
+<span class="text-on-surface-variant">/mo</span>
+</div>
+<ul class="space-y-4 mb-10">
+<li class="flex items-center gap-3 text-label-md text-on-surface-variant"><span class="material-symbols-outlined text-primary text-sm">check</span> Up to 1,000 SKUs</li>
+<li class="flex items-center gap-3 text-label-md text-on-surface-variant"><span class="material-symbols-outlined text-primary text-sm">check</span> Weekly Forecasts</li>
+<li class="flex items-center gap-3 text-label-md text-on-surface-variant"><span class="material-symbols-outlined text-primary text-sm">check</span> Email Support</li>
+</ul>
+<button class="w-full py-4 border border-outline text-on-surface font-label-md rounded-xl hover:bg-surface-container transition-all">Choose Starter</button>
+</div>
+<!-- Professional -->
+<div class="p-10 rounded-[32px] bg-white border-2 border-primary relative shadow-2xl reveal delay-100">
+<div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-on-primary px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest">Most Popular</div>
+<h4 class="text-headline-md font-bold mb-2 text-surface">Professional</h4>
+<p class="text-surface/60 text-label-md mb-8">For multi-store operations.</p>
+<div class="mb-8">
+<span class="text-display-lg font-bold text-surface">$799</span>
+<span class="text-surface/60">/mo</span>
+</div>
+<ul class="space-y-4 mb-10">
+<li class="flex items-center gap-3 text-label-md font-bold text-surface"><span class="material-symbols-outlined text-primary text-sm">check</span> Up to 50,000 SKUs</li>
+<li class="flex items-center gap-3 text-label-md font-bold text-surface"><span class="material-symbols-outlined text-primary text-sm">check</span> Daily Forecasts</li>
+<li class="flex items-center gap-3 text-label-md font-bold text-surface"><span class="material-symbols-outlined text-primary text-sm">check</span> Advanced Analytics</li>
+<li class="flex items-center gap-3 text-label-md font-bold text-surface"><span class="material-symbols-outlined text-primary text-sm">check</span> API Access</li>
+</ul>
+<button class="w-full py-4 bg-primary text-on-primary font-label-md rounded-xl shadow-lg shadow-primary/20 hover:scale-105 transition-all">Start Free Trial</button>
+</div>
+<!-- Enterprise -->
+<div class="p-10 rounded-[32px] bg-surface-container-low border border-outline-variant/30 reveal delay-200">
+<h4 class="text-headline-md font-bold mb-2 text-on-surface">Enterprise</h4>
+<p class="text-on-surface-variant text-label-md mb-8">For global retail chains.</p>
+<div class="mb-8">
+<span class="text-headline-lg font-bold text-on-surface">Custom</span>
+</div>
+<ul class="space-y-4 mb-10">
+<li class="flex items-center gap-3 text-label-md text-on-surface-variant"><span class="material-symbols-outlined text-primary text-sm">check</span> Unlimited SKUs</li>
+<li class="flex items-center gap-3 text-label-md text-on-surface-variant"><span class="material-symbols-outlined text-primary text-sm">check</span> Real-time Processing</li>
+<li class="flex items-center gap-3 text-label-md text-on-surface-variant"><span class="material-symbols-outlined text-primary text-sm">check</span> Custom ML Model Tuning</li>
+<li class="flex items-center gap-3 text-label-md text-on-surface-variant"><span class="material-symbols-outlined text-primary text-sm">check</span> Dedicated Success Manager</li>
+</ul>
+<button class="w-full py-4 border border-outline text-on-surface font-label-md rounded-xl hover:bg-surface-container transition-all">Contact Sales</button>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="py-32 bg-surface">
+<div class="max-w-[800px] mx-auto px-lg">
+<h2 class="font-headline-lg text-headline-lg mb-12 text-center text-on-surface">Frequently Asked Questions</h2>
+<div class="space-y-4">
+<details class="group p-6 rounded-2xl bg-surface-container-low border border-outline-variant/20 cursor-pointer transition-all hover:bg-surface-container">
+<summary class="flex justify-between items-center font-bold text-body-lg list-none text-on-surface">
+                        How accurate are the Retail-SF AI forecasts?
+                        <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="mt-4 text-on-surface-variant">Our models typically achieve between 94% and 99% accuracy after the initial learning phase, significantly outperforming traditional methods.</p>
+</details>
+<details class="group p-6 rounded-2xl bg-surface-container-low border border-outline-variant/20 cursor-pointer transition-all hover:bg-surface-container">
+<summary class="flex justify-between items-center font-bold text-body-lg list-none text-on-surface">
+                        Is my data secure and private with Retail-SF?
+                        <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="mt-4 text-on-surface-variant">Yes. Retail-SF is SOC2 Type II compliant. All data is encrypted at rest and in transit using enterprise-grade AES-256 standards.</p>
+</details>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-32 px-lg">
+<div class="max-w-container-max mx-auto bg-primary-container rounded-[48px] p-12 lg:p-24 text-center text-on-primary-container relative overflow-hidden">
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.1),transparent)]"></div>
+<div class="relative z-10 reveal">
+<h2 class="font-display-lg text-[48px] lg:text-[64px] mb-8 leading-tight text-on-primary-container">Ready to Transform Your <br/>Retail Business?</h2>
+<p class="text-body-lg mb-12 opacity-80 max-w-2xl mx-auto">Join hundreds of retail leaders who have already modernized their supply chains with Retail-SF.</p>
+<div class="flex flex-wrap justify-center gap-6">
+<a href="join.html" class="px-10 py-5 bg-on-primary-container text-primary-container rounded-2xl font-bold hover:bg-surface-container-highest transition-all shadow-xl">Get Started Now</a>
+<button class="px-10 py-5 border-2 border-on-primary-container/30 text-on-primary-container rounded-2xl font-bold hover:bg-on-primary-container/10 transition-all">Schedule a Demo</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest text-on-surface border-t border-outline-variant w-full pt-xl pb-sm">
+<div class="max-w-container-max mx-auto px-lg grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-gutter">
+<div class="col-span-2 lg:col-span-1">
+<a class="font-headline-md text-headline-md font-bold text-on-surface mb-6 inline-block" href="#">Retail-SF</a>
+<p class="text-label-md text-on-surface-variant mb-8 max-w-[200px]">Precision intelligence for the modern retailer.</p>
+</div>
+<div>
+<h5 class="font-bold mb-6 text-primary">Product</h5>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-on-surface transition-all" href="#features">Features</a></li>
+<li><a class="text-on-surface-variant hover:text-on-surface transition-all" href="#solutions">Solutions</a></li>
+<li><a class="text-on-surface-variant hover:text-on-surface transition-all" href="#pricing">Pricing</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold mb-6 text-primary">Resources</h5>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-on-surface transition-all" href="#">Blog</a></li>
+<li><a class="text-on-surface-variant hover:text-on-surface transition-all" href="#">Documentation</a></li>
+<li><a class="text-on-surface-variant hover:text-on-surface transition-all" href="#">API Reference</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold mb-6 text-primary">Company</h5>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-on-surface transition-all" href="#">About Us</a></li>
+<li><a class="text-on-surface-variant hover:text-on-surface transition-all" href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold mb-6 text-primary">Legal</h5>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-on-surface transition-all" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-on-surface transition-all" href="#">Terms of Service</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-lg mt-16 pt-8 border-t border-outline-variant/20 text-center text-label-md text-on-surface-variant/40">
+        Â© 2024 Retail-SF. All rights reserved.
+    </div>
+</footer>
+<script>
+    // Simple reveal animation on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    reveals.forEach(reveal => revealObserver.observe(reveal));
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            const target = document.querySelector(targetId);
+            if (target) {
+                window.scrollTo({
+                    top: target.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+</script>
+</body></html>
+
+
+

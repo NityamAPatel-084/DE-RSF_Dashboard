@@ -78,11 +78,11 @@ pip install -r requirements.txt
 ### Dependencies List
 ```
 pandas>=1.3.0          # Data manipulation
-numpy>=1.21.0          # Numerical operations
+NumPy>=1.21.0          # Numerical operations
 scikit-learn>=1.0.0    # ML models (Linear Regression, Random Forest, Gradient Boosting)
-xgboost>=1.5.0         # XGBoost model
+XGBoost>=1.5.0         # XGBoost model
 prophet>=1.1.0         # Time series forecasting
-tensorflow>=2.10.0     # Deep learning (LSTM)
+TensorFlow>=2.10.0     # Deep learning (LSTM)
 matplotlib>=3.4.0      # Visualization
 seaborn>=0.11.0        # Statistical visualization
 ```

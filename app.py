@@ -65,7 +65,7 @@ class SalesPredictionModel:
         
         if self.use_split_dataset:
             # Load from Split Dataset folders
-            print(f"📂 Loading from Split Dataset folders (Train-Val-Test split)...")
+            print(f"-> Loading from Split Dataset folders (Train-Val-Test split)...")
             
             # Train sets
             self.orders_train = pd.read_csv(f'{self.data_path}train/orders_train.csv')
@@ -88,12 +88,12 @@ class SalesPredictionModel:
             self.region_test = pd.read_csv(f'{self.data_path}test/region_test.csv')
             self.web_events_test = pd.read_csv(f'{self.data_path}test/web_events_test.csv')
             
-            print(f"✅ Train - Orders: {self.orders_train.shape}, Accounts: {self.accounts_train.shape}")
-            print(f"✅ Val   - Orders: {self.orders_val.shape}, Accounts: {self.accounts_val.shape}")
-            print(f"✅ Test  - Orders: {self.orders_test.shape}, Accounts: {self.accounts_test.shape}")
+            print(f"OK Train - Orders: {self.orders_train.shape}, Accounts: {self.accounts_train.shape}")
+            print(f"OK Val   - Orders: {self.orders_val.shape}, Accounts: {self.accounts_val.shape}")
+            print(f"OK Test  - Orders: {self.orders_test.shape}, Accounts: {self.accounts_test.shape}")
         else:
             # Load from original archive (fallback)
-            print(f"📂 Loading from original archive ({self.data_path})...")
+            print(f"-> Loading from original archive ({self.data_path})...")
             self.orders = pd.read_csv(f'{self.data_path}orders.csv')
             self.accounts = pd.read_csv(f'{self.data_path}accounts.csv')
             self.sales_reps = pd.read_csv(f'{self.data_path}sales_reps.csv')
@@ -233,7 +233,7 @@ class SalesPredictionModel:
                 self.merged_data_test[f'{col}_encoded'] = le.transform(self.merged_data_test[col].astype(str))
                 self.label_encoders[col] = le
         
-        print(f"✅ Feature Engineering Complete:")
+        print(f"OK Feature Engineering Complete:")
         print(f"   Train: {self.merged_data_train.shape}")
         print(f"   Val:   {self.merged_data_val.shape}")
         print(f"   Test:  {self.merged_data_test.shape}")
@@ -332,7 +332,7 @@ class SalesPredictionModel:
             self.y_val = self.merged_data_val[target].copy()
             self.y_test = self.merged_data_test[target].copy()
             
-            print(f"✅ Features prepared (Train-Val-Test Split):")
+            print(f"OK Features prepared (Train-Val-Test Split):")
             print(f"   Train: {self.X_train.shape}")
             print(f"   Val:   {self.X_val.shape}")
             print(f"   Test:  {self.X_test.shape}")
@@ -360,14 +360,14 @@ class SalesPredictionModel:
         """
         if self.use_split_dataset:
             # Data is already split - just scale them
-            print("\n📊 Scaling pre-split data...")
+            print("\n- Scaling pre-split data...")
             
             # Scale using training set statistics
             self.X_train_scaled = self.scaler.fit_transform(self.X_train)
             self.X_val_scaled = self.scaler.transform(self.X_val)
             self.X_test_scaled = self.scaler.transform(self.X_test)
             
-            print(f"✅ Data Scaling Complete:")
+            print(f"OK Data Scaling Complete:")
             print(f"   Train: {self.X_train_scaled.shape}")
             print(f"   Val:   {self.X_val_scaled.shape}")
             print(f"   Test:  {self.X_test_scaled.shape}")

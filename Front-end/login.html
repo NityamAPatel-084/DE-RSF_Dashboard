@@ -1,0 +1,280 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login | Retail-SF</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#2c0051",
+                    "tertiary-fixed": "#f0dbff",
+                    "on-background": "#e1e2ed",
+                    "primary-container": "#2563eb",
+                    "on-secondary-container": "#fffbff",
+                    "surface-container": "#1d1f27",
+                    "on-primary-container": "#eeefff",
+                    "background": "#11131b",
+                    "outline": "#8d90a0",
+                    "on-secondary-fixed": "#07006c",
+                    "primary": "#b4c5ff",
+                    "surface-container-low": "#191b23",
+                    "on-error": "#ffffff",
+                    "on-surface-variant": "#c3c6d7",
+                    "surface": "#11131b",
+                    "surface-tint": "#b4c5ff",
+                    "secondary-fixed": "#e1e0ff",
+                    "on-tertiary-container": "#faecff",
+                    "on-surface": "#e1e2ed",
+                    "on-tertiary-fixed-variant": "#6900b3",
+                    "primary-fixed": "#dbe1ff",
+                    "tertiary-fixed-dim": "#ddb7ff",
+                    "outline-variant": "#434655",
+                    "inverse-primary": "#0053db",
+                    "on-primary": "#002a78",
+                    "inverse-surface": "#e1e2ed",
+                    "error-container": "#93000a",
+                    "secondary-fixed-dim": "#c0c1ff",
+                    "inverse-on-surface": "#2e3039",
+                    "surface-bright": "#373942",
+                    "on-primary-fixed": "#00174b",
+                    "surface-container-highest": "#32343d",
+                    "secondary-container": "#3a4a5f",
+                    "on-secondary": "#213145",
+                    "surface-container-high": "#282a32",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-lowest": "#0c0e16",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "on-tertiary": "#581e00",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "tertiary-container": "#bc4800",
+                    "tertiary": "#ffb596",
+                    "surface-dim": "#11131b",
+                    "surface-variant": "#32343d",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "secondary": "#b7c8e1",
+                    "error": "#ffb4ab"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "2xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1280px",
+                    "stack-lg": "32px",
+                    "margin-desktop": "40px",
+                    "unit": "4px",
+                    "stack-sm": "8px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .animate-subtle-drift {
+            animation: drift 20s ease-in-out infinite alternate;
+        }
+        @keyframes drift {
+            from { transform: scale(1) translate(0, 0); }
+            to { transform: scale(1.1) translate(-1%, -1%); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface overflow-hidden">
+<!-- Login Container -->
+<main class="flex min-h-screen w-full">
+<!-- Left Side: AI/Data Visualization Section (Dark/Immersive) -->
+<section class="hidden lg:flex lg:w-1/2 relative bg-[#0a0a0f] overflow-hidden items-center justify-center">
+<!-- Background Decorative Element -->
+<div class="absolute inset-0 z-0">
+<div class="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] rounded-full bg-primary/30 blur-[120px] animate-pulse"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] rounded-full bg-secondary/20 blur-[120px] animate-pulse" style="animation-delay: 2s;"></div>
+<div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 2px 2px, #333 1px, transparent 0); background-size: 40px 40px;"></div>
+</div>
+<!-- Visualization Content -->
+<div class="relative z-10 w-full max-w-xl px-margin-desktop space-y-stack-lg">
+<div class="space-y-stack-md">
+<h1 class="font-display-lg text-display-lg text-white tracking-tight">
+                        Predicting the future of retail with <span class="text-primary-fixed-dim italic">precision.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-outline-variant max-w-md">
+                        Leverage Retail-SF's generative intelligence to transform raw data into actionable market leadership.
+                    </p>
+</div>
+<!-- Abstract Data Visualization Card -->
+<div class="relative group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary to-secondary rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
+<div class="relative glass-panel border border-white/10 rounded-2xl p-gutter shadow-2xl overflow-hidden h-[400px]">
+<!-- Visual Image -->
+<div class="w-full h-full rounded-xl overflow-hidden relative">
+<img alt="Sophisticated 3D high-tech neural network visualization" class="w-full h-full object-cover animate-subtle-drift opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuNBWjrRQnhSlQH1Tv99ubmbcn3anIMzd6XpsRU5Gz7l9lopQ1PCM7ogh4lVExn0Yg74or_KiWpnJN9fNfCNvtGwT7RjdtrkUmfv69708SByR1aPcgk7GDkixCinVXi6SWX7vtB7WznkWWN4x3SPxjLkfgZfAqJPPuNtCkG4gBu2P66EQ-PqgyRB1IWapoB3A8wvHbqyCULifFLgG2d_gUZ-vCts3t5qX_vLEr3ZXWJotJxE0mJKTHgIRO9WTmgXEtf7g8YQQRgkRM"/>
+<!-- Floating Data Badge Overlay -->
+<div class="absolute bottom-4 left-4 right-4 flex items-center justify-between bg-black/60 backdrop-blur-md p-stack-md rounded-xl border border-white/10">
+<div class="flex items-center gap-stack-md">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container shadow-lg">
+<span class="material-symbols-outlined text-[20px]">insights</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-outline-variant uppercase tracking-wider">Accuracy Rate</p>
+<p class="font-headline-md text-headline-md text-primary-fixed-dim">99.2%</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-emerald-400 font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+                                        +12.4%
+                                    </span>
+<p class="font-label-sm text-label-sm text-outline-variant">vs. Last Quarter</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Side: Login Form Section (Dark Mode) -->
+<section class="w-full lg:w-1/2 flex flex-col items-center justify-center p-margin-mobile md:p-margin-desktop bg-surface relative">
+<div class="w-full max-w-md space-y-stack-lg">
+<!-- Brand Anchor -->
+<div class="flex flex-col items-center lg:items-start space-y-stack-sm">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 bg-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[20px]" data-weight="fill">equalizer</span>
+</div>
+<span class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface">Retail-SF</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg lg:text-headline-lg text-on-background mt-stack-md">Welcome back</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Please enter your details to sign in.</p>
+</div>
+<!-- Form Section -->
+<form class="space-y-gutter" onsubmit="event.preventDefault()">
+<!-- Email Field -->
+<div class="space-y-stack-sm">
+<label class="font-label-md text-label-md text-on-surface" for="email">Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-[20px]">mail</span>
+<input class="w-full h-[56px] pl-12 pr-4 bg-surface-container-low border border-outline-variant rounded-xl focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all font-body-md text-body-md outline-none text-on-surface placeholder-outline" id="email" placeholder="name@company.com" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-stack-sm">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md text-on-surface" for="password">Password</label>
+<a class="font-label-sm text-label-sm text-primary hover:text-primary-fixed-dim transition-all" href="account-recovery.html">Forgot Password?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-[20px]">lock</span>
+<input class="w-full h-[56px] pl-12 pr-12 bg-surface-container-low border border-outline-variant rounded-xl focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all font-body-md text-body-md outline-none text-on-surface placeholder-outline" id="password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember Me -->
+<div class="flex items-center">
+<input class="w-5 h-5 rounded border-outline-variant bg-surface-container-low text-primary focus:ring-primary transition-all cursor-pointer" id="remember" type="checkbox"/>
+<label class="ml-3 font-body-md text-body-md text-on-surface-variant cursor-pointer select-none" for="remember">Remember me for 30 days</label>
+</div>
+<!-- Primary Action -->
+<button class="w-full h-[56px] bg-primary-container text-on-primary-container font-label-md text-label-md rounded-xl shadow-lg hover:brightness-110 active:scale-[0.98] transition-all duration-200">
+                        Sign In
+                    </button>
+<!-- Divider -->
+<div class="relative flex items-center py-stack-md">
+<div class="flex-grow border-t border-outline-variant"></div>
+<span class="flex-shrink mx-4 font-label-sm text-label-sm text-outline-variant uppercase tracking-widest">or</span>
+<div class="flex-grow border-t border-outline-variant"></div>
+</div>
+<!-- Secondary Action: Google -->
+<button class="w-full h-[56px] bg-surface-container-low border border-outline-variant flex items-center justify-center gap-3 font-label-md text-label-md text-on-surface rounded-xl hover:bg-surface-container-high active:scale-[0.98] transition-all duration-200">
+<svg class="w-5 h-5" viewbox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+                        Continue with Google
+                    </button>
+</form>
+<!-- Footer Link -->
+<p class="text-center font-body-md text-body-md text-on-surface-variant">
+                    Don't have an account? 
+                    <a class="text-primary font-bold hover:text-primary-fixed-dim transition-colors ml-1" href="join.html">Create Account</a>
+</p>
+</div>
+<!-- Bottom Policy Links -->
+<div class="absolute bottom-margin-desktop flex gap-gutter opacity-60">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+</div>
+</section>
+</main>
+<!-- Micro-interactions Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.addEventListener('focus', () => {
+                    const icon = input.parentElement.querySelector('.material-symbols-outlined');
+                    if (icon) icon.style.color = 'var(--surface-tint)';
+                });
+                input.addEventListener('blur', () => {
+                    const icon = input.parentElement.querySelector('.material-symbols-outlined');
+                    if (icon) icon.style.color = '#8d90a0'; // Matches outline
+                });
+            });
+
+            // Password visibility toggle logic
+            const togglePass = document.querySelector('button[type="button"]');
+            const passInput = document.getElementById('password');
+            if (togglePass && passInput) {
+                togglePass.addEventListener('click', () => {
+                    const isPass = passInput.type === 'password';
+                    passInput.type = isPass ? 'text' : 'password';
+                    togglePass.querySelector('span').textContent = isPass ? 'visibility_off' : 'visibility';
+                });
+            }
+        });
+    </script>
+</body></html>
+
+
+
